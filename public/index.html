@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musical Bells</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Musical Bells</h1>
+    <p>Click bells or use keyboard to create melodies</p>
+  </header>
+
+  <main class="layout">
+    <section class="main-panel panel">
+      <h2>Extended Bell Range</h2>
+
+      <h3>Lower Octave (Deeper Tones)</h3>
+      <div id="lowerBells" class="bells"></div>
+
+      <h3>Higher Octave (Brighter Tones)</h3>
+      <div id="higherBells" class="bells"></div>
+
+      <div class="divider"></div>
+
+      <h3>Playback Controls</h3>
+      <div class="playback-row">
+        <button id="recordBtn" class="btn">Record</button>
+        <button id="playBtn" class="btn btn-play">Play Rhythm</button>
+        <button id="stopBtn" class="btn">Stop</button>
+        <button id="clearBtn" class="btn btn-clear">Clear</button>
+      </div>
+
+      <h3>Tempo (BPM)</h3>
+      <div class="tempo-row">
+        <button id="tempoDownBtn" class="tempo-btn">-</button>
+        <input id="tempoInput" type="number" min="60" max="220" value="120" />
+        <button id="tempoUpBtn" class="tempo-btn">+</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel">
+        <h2>Sound Options</h2>
+        <div class="control-block">
+          <label for="instrumentSelect">Instrument</label>
+          <select id="instrumentSelect">
+            <option value="bell">Bell</option>
+            <option value="chime">Chime</option>
+            <option value="marimba">Marimba</option>
+            <option value="synth">Synth</option>
+          </select>
+          <label for="scaleSelect">Scale</label>
+          <select id="scaleSelect">
+            <option value="major">Major</option>
+            <option value="minor">Minor</option>
+            <option value="chromatic">Chromatic</option>
+            <option value="pentatonic">Pentatonic</option>
+          </select>
+          <label for="volumeInput">Volume</label>
+          <div class="control-inline">
+            <input id="volumeInput" type="range" min="0" max="100" value="70" />
+            <strong id="volumeValue">70%</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Current Rhythm</h2>
+        <div id="rhythmBox" class="rhythm-box">Click bells to create a rhythm...</div>
+      </section>
+
+      <section class="panel">
+        <h2>Bell Frequencies</h2>
+        <div class="freq-row"><span>Note:</span><strong id="freqNote">-</strong></div>
+        <div class="freq-row"><span>Frequency:</span><strong id="freqHz">-</strong></div>
+        <div class="freq-row"><span>Character:</span><strong id="freqCharacter">-</strong></div>
+        <p id="freqDescription" class="freq-description">Select a bell to view its frequency profile.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Keyboard Shortcuts</h2>
+        <div class="shortcut-box">
+          <p><strong>Lower Octave:</strong> C D E F G A B or 1-7</p>
+          <p><strong>Higher Octave:</strong> Shift+C to Shift+B or Shift+1 to Shift+7</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Saved Compositions</h2>
+        <div class="saved-actions">
+          <button id="saveBtn" class="btn">Save Current</button>
+        </div>
+        <ul id="savedList" class="saved-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
